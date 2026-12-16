@@ -1,4 +1,5 @@
 ﻿// See https://aka.ms/new-console-template for more information
+using F1TelemetryConsoleTest.Services;
 using F1TelemetryCore.Models;
 using F1TelemetryCore.Parsers.Udp;
 using F1TelemetryCore.TelemetryData;
@@ -7,12 +8,12 @@ using System.Diagnostics;
 using System.Net;
 
 
-TelemetryLoader loader = new TelemetryLoader();
-ConsoleTelemetryRecorder saver = new ConsoleTelemetryRecorder(Console.Out);
+ConsoleDisplayStateManager console = new ConsoleDisplayStateManager(Console.Out);
+
 UdpListener udpListener = new UdpListener(IPAddress.Parse("127.0.0.1"), 22027);
 F125UdpParser parser = new F125UdpParser();
 
-F1TelemetryDataStream dataManager = new F1TelemetryDataManager(udpListener, saver, loader, parser);
+F1TelemetryDataStream telemetryStream = new F1TelemetryDataStream(udpListener, parser);
 
 Debug.WriteLine($"Listening");
 
@@ -24,8 +25,14 @@ Console.CancelKeyPress += (_, e) =>
     cts.Cancel();
 };
 
-await foreach (F1Packet f1Packet in dataManager.ReadTelemetryPacketsAsync(cts.Token))
+while (true)
 {
-    Console.WriteLine("Packet Received");
+    await foreach (F1Packet f1Packet in telemetryStream.ReadTelemetryPacketsAsync(cts.Token))
+    {
+        console.ProcessPacket(f1Packet);
+        console.PrintState();
+    }
+    
 }
+
 
