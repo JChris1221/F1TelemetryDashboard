@@ -11,23 +11,25 @@ namespace F1TelemetryCore.Parsers.Udp
     /// <summary>
     /// This class parses UDP Packets into F125 Packets. It also determines the type of F1 25 packet from the UDP
     /// </summary>
-    public class F125UdpParser : IUdpParser<UdpPacket, F125Packet>
+    public class F125UdpParser : IUdpParser<UdpPacket, F1Packet>
     {
         private const int HeaderSize = 29;
 
-        public F125Packet Parse(UdpPacket udpPacket)
+        public F1Packet Parse(UdpPacket udpPacket)
         {
             ArgumentNullException.ThrowIfNull(udpPacket);
             ReadOnlySpan<byte> data = udpPacket.Data;
             
-            F125PacketHeader packetHeader = ParseHeader(data);
+            F1PacketHeader packetHeader = ParseHeader(data);
 
             switch (GetPacketType(packetHeader))
             {
                 case F1PacketType.CarTelemetry:
-                    return new F125Packet(packetHeader);
+                    return CarTelemetryParser.Parse(data,packetHeader);
+                case F1PacketType.LapData:
+                    return LapDataParser.Parse(data, packetHeader);
                 default:
-                    return new F125Packet(packetHeader);
+                    return new F1Packet(packetHeader);
             }
         }
 
@@ -37,7 +39,7 @@ namespace F1TelemetryCore.Parsers.Udp
         /// <param name="data"></param>
         /// <returns>Parsed header from UDP data</returns>
         /// <exception cref="ArgumentException"></exception>
-        private F125PacketHeader ParseHeader(ReadOnlySpan<byte> data)
+        private F1PacketHeader ParseHeader(ReadOnlySpan<byte> data)
         {
             if (data.Length < HeaderSize)
                 throw new ArgumentException(
@@ -50,7 +52,7 @@ namespace F1TelemetryCore.Parsers.Udp
             if (packetFormat != 2025)
                 throw new ArgumentException("Unsupported packet format.");
 
-            return new F125PacketHeader(
+            return new F1PacketHeader(
                 PacketFormat: packetFormat,
                 GameYear: data[2],
                 GameMajorVersion: data[3],
@@ -66,28 +68,13 @@ namespace F1TelemetryCore.Parsers.Udp
             );
         }
 
-        private F1PacketType GetPacketType(F125PacketHeader header)
+        private F1PacketType GetPacketType(F1PacketHeader header)
         {
             if (!Enum.IsDefined(typeof(F1PacketType), header.PacketId))
                 throw new NotSupportedException(
                     $"Unknown F1 packet ID: {header.PacketId}");
 
             return (F1PacketType)header.PacketId;
-        }
-
-        private CarTelemetryPacket ParseCarTelemetryPacket(ReadOnlySpan<byte> data, F125PacketHeader header)
-        {
-            int carTelemetryDataSize = 60;
-            int selfCarIndex = header.PlayerCarIndex;
-            int PacketSize = 1352;
-            int carsAmount = 22;
-
-            CarTelemetryData[] cars = new CarTelemetryData[22];
-
-            return new CarTelemetryPacket(
-                Header: header,
-                CarsTelemetry: new CarTelemetryData[1]
-            );
         }
     }
 }

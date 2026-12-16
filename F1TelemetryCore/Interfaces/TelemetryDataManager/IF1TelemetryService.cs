@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace F1TelemetryCore.Interfaces.TelemetryDataManager
 {
-    public interface ITelemetryDataManager
+    public interface IF1TelemetryService<T>
     {
-        public Task StartListenAsync(CancellationToken cancellationToken);
+        public IAsyncEnumerable<T> ReadTelemetryPacketsAsync(CancellationToken cancellationToken);
     }
     public interface ITelemetryRecorder<T>
     {
