@@ -7,4 +7,8 @@
     <Application.Styles>
         <Fluent2Theme />
     </Application.Styles>
+    <Application.Resources>
+    <Color x:Key="Green">#32a852</Color>
+    <Color x:Key="Red">#F44336</Color>
+</Application.Resources>
 </Application>

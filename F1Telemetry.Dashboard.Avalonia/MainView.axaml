@@ -8,55 +8,53 @@
         x:Class="F1Telemetry.Dashboard.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="F1Telemetry.Dashboard">
-    <Grid ColumnDefinitions="*,*"
+    <Grid ColumnDefinitions="*,4*"
       ColumnSpacing="20">
-         <lvc:PieChart
-            InitialRotation="-225"
-            MaxAngle="270"
-            MinValue="0"
-            MaxValue="100"
-            Grid.Column="0">
+        <lvc:CartesianChart 
+            Grid.Column="0" 
+            AnimationsSpeed="0" 
+            YAxes="{Binding YAxes}">
 
-            <lvc:PieChart.Series>
+            <lvc:CartesianChart.Series>
+                <lvc:XamlColumnSeries SeriesName="Throttle" Values="{Binding ThrottleInput}" Fill="{lvc:SolidColorPaint Color='#32a852'}"/>
+                <lvc:XamlColumnSeries SeriesName="Brake" Values="{Binding BrakeInput}" Fill="{lvc:SolidColorPaint Color='#F44336'}"/>
+            </lvc:CartesianChart.Series>
 
-                <lvc:XamlGaugeSeries
-                    GaugeValue="{Binding Throttle}"
-                    Fill="{lvc:SolidColorPaint Color='#2ac945'}"
-                    ShowDataLabels="False"
-                    DataLabelsSize="50"
-                    DataLabelsPosition="ChartCenter"
-                    InnerRadius="100"/>
+            <lvc:CartesianChart.XAxes>
+                <lvc:XamlAxis
+                    TextSize="0"
+                />
+            </lvc:CartesianChart.XAxes>
 
-                <!-- The background series is used to style the gauge background. -->
-                <lvc:XamlGaugeBackgroundSeries
-                    InnerRadius="100"
-                    Fill="{lvc:SolidColorPaint Color='#28452d'}"/>
-
-            </lvc:PieChart.Series>
-        </lvc:PieChart>
-         <lvc:PieChart
-            InitialRotation="-225"
-            MaxAngle="270"
-            MinValue="0"
-            MaxValue="100"
+        </lvc:CartesianChart>
+        <lvc:CartesianChart
+            SyncContext="{Binding SessionTime}" 
+            YAxes="{Binding YAxes}" 
+            AnimationsSpeed="0"
             Grid.Column="1">
-
-            <lvc:PieChart.Series>
-                 <lvc:XamlGaugeSeries
-                    GaugeValue="{Binding Brake}"
-                    Fill="{lvc:SolidColorPaint Color='#c92a2a'}"
-                    ShowDataLabels="False"
-                    DataLabelsSize="50"
-                    DataLabelsPosition="ChartCenter"
-                    InnerRadius="100"
-                 />
-
-                <!-- The background series is used to style the gauge background. -->
-                <lvc:XamlGaugeBackgroundSeries
-                    InnerRadius="100"
-                    Fill="{lvc:SolidColorPaint Color='#5c2b2b'}"/>
-
-            </lvc:PieChart.Series>
-        </lvc:PieChart>
+            <lvc:CartesianChart.Series>
+                <lvc:XamlLineSeries
+                    Values="{Binding ThrottleInputHistory}"
+                    Fill="{x:Null}"
+                    Stroke="{lvc:SolidColorPaint Color='#32a852'}"
+                    GeometryFill="{x:Null}"
+                    GeometryStroke="{x:Null}"
+                    />
+                <lvc:XamlLineSeries
+                    Values="{Binding BrakeInputHistory}"
+                    Fill="{x:Null}"
+                    Stroke="{lvc:SolidColorPaint Color='#F44336'}"
+                    GeometryFill="{x:Null}"
+                    GeometryStroke="{x:Null}"/>
+            </lvc:CartesianChart.Series>
+            <lvc:CartesianChart.XAxes>
+                <lvc:XamlDateTimeAxis
+                    Interval="0:0:1"
+                    AnimationsSpeed="0"
+                    TextSize="0"
+                    LabelsPaint="{x:Null}"
+                    SeparatorsPaint="{x:Null}"/>
+            </lvc:CartesianChart.XAxes>
+        </lvc:CartesianChart>
     </Grid>
 </Window>

@@ -1,13 +1,14 @@
-﻿using Avalonia.Threading;
+﻿using Avalonia.Controls;
+using Avalonia.Threading;
+using CommunityToolkit.Mvvm.ComponentModel;
 using F1Telemetry.Core.Interfaces.TelemetryDataManager;
 using F1Telemetry.Core.Models;
+using LiveChartsCore.SkiaSharpView;
+using System;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using System;
-using CommunityToolkit.Mvvm.ComponentModel;
+using Avalonia.Media;
 
 
 namespace F1Telemetry.Dashboard.Avalonia.ViewModels
@@ -21,10 +22,35 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
         private CancellationTokenSource? _cts;
         private Task? _telemetryTask;
 
+        public readonly Color GreenColor = Color.Parse("#32a852");
+        public readonly Color RedColor = Color.Parse("#F44336");
+
         [ObservableProperty]
         private double _throttle;
         [ObservableProperty]
         private double _brake;
+        [ObservableProperty]
+        private float _sessionTime;
+
+        public ObservableCollection<double> ThrottleInputHistory { get; set; } = [];
+        public ObservableCollection<double> BrakeInputHistory { get; set; } = [];
+        public ObservableCollection<int> BrakeInput { get; set; } = [0];
+        public ObservableCollection<int> ThrottleInput { get; set; } = [0];
+
+        public Func<DateTime, string> LabelsFormatter { get; } = Formatter;
+
+        public Axis[] YAxes { get; set; } =
+        [
+            new Axis
+            {
+                MinLimit = 0,
+                MaxLimit = 100,
+                MinStep = 5
+            }
+        ];
+
+        public string[] InputLabels { get; set; } = { "Brake & Throttle" };
+
         public MainWindowViewModel(IF1TelemetryDataStream<F1Packet> telemetryService)
         {
             _telemetryService = telemetryService;
@@ -56,6 +82,7 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
             await foreach (var packet in
                 _telemetryService.ReadTelemetryPacketsAsync(ct))
             {
+                SessionTime = packet.header.SessionTime;
                 switch (packet)
                 {
                     case CarTelemetryPacket carTelemetry:
@@ -66,11 +93,22 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
 
                         var playerCar = carTelemetry.Cars[playerIndex];
 
-                        // Update your UI-bound properties here.
                         await Dispatcher.UIThread.InvokeAsync(() =>
                         {
-                            Throttle = Math.Round(playerCar.Throttle * 100f);
-                            Brake = Math.Round(playerCar.Brake * 100f);
+                            double throttlePercent = Math.Round(playerCar.Throttle * 100f);
+                            double brakePercent = Math.Round(playerCar.Brake * 100f);
+
+                            ThrottleInput[0] = (int)throttlePercent;
+                            ThrottleInputHistory.Add(throttlePercent);
+                            if (ThrottleInputHistory.Count > 200)
+                                ThrottleInputHistory.RemoveAt(0);
+
+                            BrakeInput[0] = (int)brakePercent;
+                            BrakeInputHistory.Add(brakePercent);
+                            if (BrakeInputHistory.Count > 200)
+                                BrakeInputHistory.RemoveAt(0);
+
+                           
                         });
                         break;
 
@@ -79,6 +117,14 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
                         break;
                 }
             }
+        }
+        private static string Formatter(DateTime date)
+        {
+            var secsAgo = (DateTime.Now - date).TotalSeconds;
+
+            return secsAgo < 1
+                ? "now"
+                : $"{secsAgo:N0}s ago";
         }
     }
 }
