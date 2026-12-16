@@ -12,7 +12,7 @@ ConsoleTelemetryRecorder saver = new ConsoleTelemetryRecorder(Console.Out);
 UdpListener udpListener = new UdpListener(IPAddress.Parse("127.0.0.1"), 22027);
 F125UdpParser parser = new F125UdpParser();
 
-F1TelemetryService dataManager = new F1TelemetryDataManager(udpListener, saver, loader, parser);
+F1TelemetryDataStream dataManager = new F1TelemetryDataManager(udpListener, saver, loader, parser);
 
 Debug.WriteLine($"Listening");
 

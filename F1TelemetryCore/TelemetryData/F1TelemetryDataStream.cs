@@ -11,12 +11,12 @@ namespace F1TelemetryCore.TelemetryData
     /// <summary>
     /// This class converts and streams raw udp data to F1 Packets.
     /// </summary>
-    public class F1TelemetryService : IF1TelemetryService<F1Packet>
+    public class F1TelemetryDataStream : IF1TelemetryDataStream<F1Packet>
     {
         IUdpListener udpListener;
         IUdpParser<UdpPacket, F1Packet> udpParser;
 
-        public F1TelemetryService(IUdpListener listener, IUdpParser<UdpPacket, F1Packet> updParser)
+        public F1TelemetryDataStream(IUdpListener listener, IUdpParser<UdpPacket, F1Packet> updParser)
         {
             udpListener = listener;
             udpParser = updParser;

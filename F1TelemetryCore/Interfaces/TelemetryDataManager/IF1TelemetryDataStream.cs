@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace F1TelemetryCore.Interfaces.TelemetryDataManager
 {
-    public interface IF1TelemetryService<T>
+    public interface IF1TelemetryDataStream<T>
     {
         public IAsyncEnumerable<T> ReadTelemetryPacketsAsync(CancellationToken cancellationToken);
     }
