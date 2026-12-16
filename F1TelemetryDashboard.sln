@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "F1Telemetry.ConsoleTest", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "F1Telemetry.Core", "F1Telemetry.Core\F1Telemetry.Core.csproj", "{0F89149F-E169-F840-E3F2-4C0FB335D957}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "F1Telemetry.Dashboard.Avalonia", "F1Telemetry.Dashboard.Avalonia\F1Telemetry.Dashboard.Avalonia.csproj", "{F69CC5A7-FD0D-AFDE-3AA0-58E5814D4FCC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{0F89149F-E169-F840-E3F2-4C0FB335D957}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0F89149F-E169-F840-E3F2-4C0FB335D957}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0F89149F-E169-F840-E3F2-4C0FB335D957}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F69CC5A7-FD0D-AFDE-3AA0-58E5814D4FCC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F69CC5A7-FD0D-AFDE-3AA0-58E5814D4FCC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F69CC5A7-FD0D-AFDE-3AA0-58E5814D4FCC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F69CC5A7-FD0D-AFDE-3AA0-58E5814D4FCC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
