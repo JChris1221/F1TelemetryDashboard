@@ -7,22 +7,24 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System;
-//using CommunityToolkit.Mvvm.ComponentModel; Use this later for when telemetry data scales up
+using CommunityToolkit.Mvvm.ComponentModel;
 
 
 namespace F1Telemetry.Dashboard.Avalonia.ViewModels
 {
     //Temporarily the state of the car
-    public class MainWindowViewModel : INotifyPropertyChanged
+    public partial class MainWindowViewModel : ViewModelBase
     {
-        public event PropertyChangedEventHandler? PropertyChanged;
 
         private readonly IF1TelemetryDataStream<F1Packet> _telemetryService;
 
         private CancellationTokenSource? _cts;
         private Task? _telemetryTask;
-        double throttle { get; set; }
-        double brake { get; set; }
+
+        [ObservableProperty]
+        private double _throttle;
+        [ObservableProperty]
+        private double _brake;
         public MainWindowViewModel(IF1TelemetryDataStream<F1Packet> telemetryService)
         {
             _telemetryService = telemetryService;
@@ -76,40 +78,6 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
                         // Process lap information.
                         break;
                 }
-            }
-        }
-
-        public double Brake
-        {
-            get => brake;
-            set
-            {
-                if (brake == value)
-                    return;
-
-                brake = value;
-
-                PropertyChanged?.Invoke(
-                    this,
-                    new PropertyChangedEventArgs(nameof(Brake))
-                );
-            }
-        }
-
-        public double Throttle
-        {
-            get => throttle;
-            set
-            {
-                if (throttle == value)
-                    return;
-
-                throttle = value;
-
-                PropertyChanged?.Invoke(
-                    this,
-                    new PropertyChangedEventArgs(nameof(Throttle))
-                );
             }
         }
     }
