@@ -21,5 +21,5 @@ Console.CancelKeyPress += (_, e) =>
     cts.Cancel();
 };
 
-await dataManager.StartRecordAsync(cts.Token);
+await dataManager.StartListenAsync(cts.Token);
 

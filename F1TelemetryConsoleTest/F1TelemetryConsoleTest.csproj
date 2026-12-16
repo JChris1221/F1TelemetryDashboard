@@ -11,4 +11,8 @@
     <ProjectReference Include="..\F1TelemetryCore\F1TelemetryCore.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="NewFolder\" />
+  </ItemGroup>
+
 </Project>

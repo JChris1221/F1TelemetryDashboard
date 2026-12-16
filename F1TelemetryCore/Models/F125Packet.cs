@@ -1,43 +1,45 @@
 ﻿namespace F1TelemetryCore.Models
 {
-    public class F125Packet
-    {
-        public F125PacketHeader header;
-        public CarTelemetryPacket carTelemetryPacket;
-        public F125Packet() { 
-            header = new F125PacketHeader();
-        }
+    public record F125Packet(
+        F125PacketHeader header
+    );
 
-        public byte GameYear { get { return header.GameYear; } }
-        public byte GameMajorVersion { get { return header.GameMajorVersion; } }
-        public byte GameMinorVersion { get { return header.GameMinorVersion; } }
-
-    }
-
-    public class F125PacketHeader
-    {
-        public ushort PacketFormat { get; set; }
-        public byte GameYear { get; set; }
-        public byte GameMajorVersion { get; set; }
-        public byte GameMinorVersion { get; set; }
-        public byte PacketVersion { get; set; }
-        public byte PacketId { get; set; }
-
-        public ulong SessionUid { get; set; }
-        public float SessionTime { get; set; }
-        public uint FrameIdentifier { get; set; }
-
-        public byte PlayerCarIndex { get; set; }
-        public byte SecondaryPlayerCarIndex { get; set; }
-    }
+    public record F125PacketHeader(
+        ushort PacketFormat,
+        byte GameYear,
+        byte GameMajorVersion,
+        byte GameMinorVersion,
+        byte PacketVersion,
+        byte PacketId,
+        ulong SessionUID,
+        float SessionTime,
+        uint FrameIdentifier,
+        uint OverallFrameIdentifier,
+        byte PlayerCarIndex,
+        byte SecondaryPlayerCarIndex
+    );
 
     public sealed record CarTelemetryPacket(
-     float SessionTime,
-     ushort Speed,
-     float Throttle,
-     float Brake,
-     sbyte Steer,
-     sbyte Gear,
-     ushort EngineRPM
- );
+        F125PacketHeader Header,
+        CarTelemetryData[] CarsTelemetry
+    ) : F125Packet(Header);
+
+    public sealed record CarTelemetryData(
+        ushort Speed,
+        float Throttle,
+        float Steer,
+        float Brake,
+        byte Clutch,
+        sbyte Gear,
+        ushort EngineRPM,
+        byte Drs,
+        byte RevLightsPercent,
+        ushort RevLightsBitValue,
+        ushort[] BrakesTemperature,
+        byte[] TyresSurfaceTemperature,
+        byte[] TyresInnerTemperature,
+        ushort EngineTemperature,
+        float[] TyresPressure,
+        byte[] SurfaceType
+    );
 }

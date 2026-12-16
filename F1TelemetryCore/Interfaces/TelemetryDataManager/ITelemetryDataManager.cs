@@ -8,11 +8,11 @@ namespace F1TelemetryCore.Interfaces.TelemetryDataManager
 {
     public interface ITelemetryDataManager
     {
-        public Task StartRecordAsync(CancellationToken cancellationToken);
+        public Task StartListenAsync(CancellationToken cancellationToken);
     }
     public interface ITelemetryRecorder<T>
     {
-        public bool Save(T data);
+        public bool Save(T data, string filePath);
     }
 
     public interface ITelemetryLoader<T>

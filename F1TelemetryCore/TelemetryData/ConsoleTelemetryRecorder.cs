@@ -11,9 +11,9 @@ namespace F1TelemetryCore.TelemetryData
             output = console;
         }
 
-        public bool Save(F125Packet packet)
+        public bool Save(F125Packet packet, string filePath)
         {
-            output.WriteLine($"Game Year: {packet.GameYear.ToString()} Major Version: {packet.GameMajorVersion.ToString()} Minor Version {packet.GameMinorVersion.ToString()}");
+            output.WriteLine($"Game Year: {packet.header.GameYear.ToString()} Major Version: {packet.header.GameMajorVersion.ToString()} Minor Version {packet.header.GameMinorVersion.ToString()}");
             return true;
         }
     }
