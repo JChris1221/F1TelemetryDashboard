@@ -1,0 +1,25 @@
+﻿// See https://aka.ms/new-console-template for more information
+using F1TelemetryCore.TelemetryData;
+using F1TelemetryCore.Udp;
+using System.Diagnostics;
+using System.Net;
+
+
+TelemetryLoader loader = new TelemetryLoader();
+ConsoleTelemetryRecorder saver = new ConsoleTelemetryRecorder(Console.Out);
+UdpListener udpListener = new UdpListener(IPAddress.Parse("127.0.0.1"), 22027);
+
+F125TelemetryDataManager dataManager = new F125TelemetryDataManager(udpListener, saver, loader);
+
+Debug.WriteLine($"Listening");
+
+using var cts = new CancellationTokenSource();
+
+Console.CancelKeyPress += (_, e) =>
+{
+    e.Cancel = true;
+    cts.Cancel();
+};
+
+await dataManager.StartRecordAsync(cts.Token);
+
