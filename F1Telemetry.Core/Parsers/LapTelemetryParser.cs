@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace F1TelemetryCore.Parsers
+namespace F1Telemetry.Core.Parsers
 {
-    using F1TelemetryCore.Enums;
-    using F1TelemetryCore.Models;
+    using F1Telemetry.Core.Enums;
+    using F1Telemetry.Core.Models;
     using System;
     using System.Buffers.Binary;
 

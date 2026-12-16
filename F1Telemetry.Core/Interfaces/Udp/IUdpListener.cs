@@ -1,6 +1,6 @@
-﻿using F1TelemetryCore.Models.Udp;
+﻿using F1Telemetry.Core.Models.Udp;
 
-namespace F1TelemetryCore.Interfaces.Udp
+namespace F1Telemetry.Core.Interfaces.Udp
 {
     public interface IUdpListener
     {

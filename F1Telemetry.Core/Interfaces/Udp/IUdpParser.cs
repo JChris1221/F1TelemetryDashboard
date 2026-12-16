@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace F1TelemetryCore.Interfaces.Udp
+namespace F1Telemetry.Core.Interfaces.Udp
 {
     public interface IUdpParser<T, U>
     {

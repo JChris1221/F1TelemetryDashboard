@@ -2,8 +2,61 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+        xmlns:vm="using:F1Telemetry.Dashboard.Avalonia.ViewModels"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="F1Telemetry.Dashboard.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
         Title="F1Telemetry.Dashboard">
-    Welcome to Avalonia!
+    <Grid ColumnDefinitions="*,*"
+      ColumnSpacing="20">
+         <lvc:PieChart
+            InitialRotation="-225"
+            MaxAngle="270"
+            MinValue="0"
+            MaxValue="100"
+            Grid.Column="0">
+
+            <lvc:PieChart.Series>
+
+                <lvc:XamlGaugeSeries
+                    GaugeValue="{Binding Throttle}"
+                    Fill="{lvc:SolidColorPaint Color='#2ac945'}"
+                    ShowDataLabels="False"
+                    DataLabelsSize="50"
+                    DataLabelsPosition="ChartCenter"
+                    InnerRadius="100"/>
+
+                <!-- The background series is used to style the gauge background. -->
+                <lvc:XamlGaugeBackgroundSeries
+                    InnerRadius="100"
+                    Fill="{lvc:SolidColorPaint Color='#28452d'}"/>
+
+            </lvc:PieChart.Series>
+        </lvc:PieChart>
+         <lvc:PieChart
+            InitialRotation="-225"
+            MaxAngle="270"
+            MinValue="0"
+            MaxValue="100"
+            Grid.Column="1">
+
+            <lvc:PieChart.Series>
+                 <lvc:XamlGaugeSeries
+                    GaugeValue="{Binding Brake}"
+                    Fill="{lvc:SolidColorPaint Color='#c92a2a'}"
+                    ShowDataLabels="False"
+                    DataLabelsSize="50"
+                    DataLabelsPosition="ChartCenter"
+                    InnerRadius="100"
+                 />
+
+                <!-- The background series is used to style the gauge background. -->
+                <lvc:XamlGaugeBackgroundSeries
+                    InnerRadius="100"
+                    Fill="{lvc:SolidColorPaint Color='#5c2b2b'}"/>
+
+            </lvc:PieChart.Series>
+        </lvc:PieChart>
+    </Grid>
 </Window>

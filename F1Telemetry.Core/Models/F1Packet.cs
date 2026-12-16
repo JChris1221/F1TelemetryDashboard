@@ -1,4 +1,4 @@
-﻿namespace F1TelemetryCore.Models
+﻿namespace F1Telemetry.Core.Models
 {
     public record F1Packet(
         F1PacketHeader header

@@ -1,9 +1,9 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using F1TelemetryConsoleTest.Services;
-using F1TelemetryCore.Models;
-using F1TelemetryCore.Parsers.Udp;
-using F1TelemetryCore.TelemetryData;
-using F1TelemetryCore.Udp;
+using F1Telemetry.Core.Models;
+using F1Telemetry.Core.Parsers.Udp;
+using F1Telemetry.Core.TelemetryData;
+using F1Telemetry.Core.Udp;
 using System.Diagnostics;
 using System.Net;
 

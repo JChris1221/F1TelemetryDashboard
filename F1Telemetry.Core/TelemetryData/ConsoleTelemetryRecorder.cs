@@ -1,7 +1,7 @@
-﻿using F1TelemetryCore.Interfaces.TelemetryDataManager;
-using F1TelemetryCore.Models;
+﻿using F1Telemetry.Core.Interfaces.TelemetryDataManager;
+using F1Telemetry.Core.Models;
 
-namespace F1TelemetryCore.TelemetryData
+namespace F1Telemetry.Core.TelemetryData
 {
     public class ConsoleTelemetryRecorder : ITelemetryRecorder<F1Packet>
     {

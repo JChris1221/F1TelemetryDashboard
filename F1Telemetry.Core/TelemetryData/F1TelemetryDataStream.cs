@@ -1,12 +1,12 @@
-﻿using F1TelemetryCore.Interfaces.TelemetryDataManager;
-using F1TelemetryCore.Interfaces.Udp;
-using F1TelemetryCore.Models;
-using F1TelemetryCore.Models.Udp;
-using F1TelemetryCore.Parsers.Udp;
+﻿using F1Telemetry.Core.Interfaces.TelemetryDataManager;
+using F1Telemetry.Core.Interfaces.Udp;
+using F1Telemetry.Core.Models;
+using F1Telemetry.Core.Models.Udp;
+using F1Telemetry.Core.Parsers.Udp;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace F1TelemetryCore.TelemetryData
+namespace F1Telemetry.Core.TelemetryData
 {
     /// <summary>
     /// This class converts and streams raw udp data to F1 Packets.

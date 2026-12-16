@@ -1,10 +1,10 @@
-﻿using F1TelemetryCore.Interfaces.Udp;
-using F1TelemetryCore.Models.Udp;
+﻿using F1Telemetry.Core.Interfaces.Udp;
+using F1Telemetry.Core.Models.Udp;
 using System.Net;
 using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 
-namespace F1TelemetryCore.Udp
+namespace F1Telemetry.Core.Udp
 {
     public class UdpListener : IUdpListener
     {

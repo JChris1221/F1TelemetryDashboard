@@ -1,4 +1,4 @@
-﻿using F1TelemetryCore.Models;
+﻿using F1Telemetry.Core.Models;
 using System.Diagnostics;
 
 namespace F1TelemetryConsoleTest.Services

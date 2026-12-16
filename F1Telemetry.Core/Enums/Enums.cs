@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace F1TelemetryCore.Enums
+namespace F1Telemetry.Core.Enums
 {
     public enum F1PacketType : byte
     {

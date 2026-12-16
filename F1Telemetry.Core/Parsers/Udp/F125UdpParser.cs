@@ -1,12 +1,12 @@
-﻿using F1TelemetryCore.Enums;
-using F1TelemetryCore.Interfaces.Udp;
-using F1TelemetryCore.Models;
-using F1TelemetryCore.Models.Udp;
+﻿using F1Telemetry.Core.Enums;
+using F1Telemetry.Core.Interfaces.Udp;
+using F1Telemetry.Core.Models;
+using F1Telemetry.Core.Models.Udp;
 using System.Buffers.Binary;
 using System.Reflection.Metadata.Ecma335;
 
 
-namespace F1TelemetryCore.Parsers.Udp
+namespace F1Telemetry.Core.Parsers.Udp
 {
     /// <summary>
     /// This class parses UDP Packets into F125 Packets. It also determines the type of F1 25 packet from the UDP
