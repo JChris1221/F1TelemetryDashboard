@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\F1TelemetryCore\F1TelemetryCore.csproj" />
+    <ProjectReference Include="..\F1Telemetry.Core\F1Telemetry.Core.csproj" />
   </ItemGroup>
 
 </Project>
