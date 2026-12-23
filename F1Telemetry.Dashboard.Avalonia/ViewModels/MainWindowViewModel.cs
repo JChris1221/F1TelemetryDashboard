@@ -13,7 +13,7 @@ using Avalonia.Media;
 
 namespace F1Telemetry.Dashboard.Avalonia.ViewModels
 {
-    //Temporarily the state of the car
+    //class needs revision.
     public partial class MainWindowViewModel : ViewModelBase
     {
 
@@ -31,11 +31,15 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
         private double _brake;
         [ObservableProperty]
         private float _sessionTime;
+        [ObservableProperty]
+        private int _speedInKPH;
+        [ObservableProperty]
+        private float _rpm;
 
+        private int lapNumber = 0;
+        private int lapDistance = 0;
         public ObservableCollection<double> ThrottleInputHistory { get; set; } = [];
         public ObservableCollection<double> BrakeInputHistory { get; set; } = [];
-        public ObservableCollection<int> BrakeInput { get; set; } = [0];
-        public ObservableCollection<int> ThrottleInput { get; set; } = [0];
 
         public Func<DateTime, string> LabelsFormatter { get; } = Formatter;
 
@@ -77,6 +81,10 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
             _cts = null;
         }
 
+
+        //revise this function to only update the UI based on a car state class.
+        //An orchestrator class will handle updating the car state.
+        //The only job of this function should be to only reflect those car state changes in the UI.
         private async Task ReadTelemetryAsync(CancellationToken ct)
         {
             await foreach (var packet in
@@ -98,22 +106,32 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
                             double throttlePercent = Math.Round(playerCar.Throttle * 100f);
                             double brakePercent = Math.Round(playerCar.Brake * 100f);
 
-                            ThrottleInput[0] = (int)throttlePercent;
+                            SpeedInKPH = (int)playerCar.Speed;
+                            Rpm = (int)playerCar.EngineRPM;
+
+                            Throttle = (int)throttlePercent;
                             ThrottleInputHistory.Add(throttlePercent);
-                            if (ThrottleInputHistory.Count > 200)
-                                ThrottleInputHistory.RemoveAt(0);
 
-                            BrakeInput[0] = (int)brakePercent;
+                            
+
+                            Brake = (int)brakePercent;
                             BrakeInputHistory.Add(brakePercent);
-                            if (BrakeInputHistory.Count > 200)
-                                BrakeInputHistory.RemoveAt(0);
-
                            
                         });
                         break;
 
                     case LapTelemetryPacket lapTelemetry:
                         // Process lap information.
+                        int currentLapNumber = (int)lapTelemetry.Cars[lapTelemetry.header.PlayerCarIndex].CurrentLapNum;
+                        int currentLapDistance = (int)lapTelemetry.Cars[lapTelemetry.header.PlayerCarIndex].LapDistance;
+                        if (IsNewLap(currentLapNumber, currentLapDistance))
+                        {
+                            lapNumber = currentLapNumber;
+
+                            BrakeInputHistory.Clear();
+                            ThrottleInputHistory.Clear();
+                        }
+                        lapDistance = currentLapDistance;
                         break;
                 }
             }
@@ -125,6 +143,21 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
             return secsAgo < 1
                 ? "now"
                 : $"{secsAgo:N0}s ago";
+        }
+
+        private bool IsNewLap(int currentLapNumber, int currentLapDistance)
+        {
+            if (lapNumber != currentLapNumber)
+            {
+                return true;
+            }
+
+            if (lapDistance > currentLapDistance && lapNumber == currentLapNumber)
+            {
+                return true;
+            }
+
+            return false;
         }
     }
 }

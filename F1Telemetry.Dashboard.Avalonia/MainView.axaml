@@ -7,54 +7,195 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="F1Telemetry.Dashboard.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Title="F1Telemetry.Dashboard">
-    <Grid ColumnDefinitions="*,4*"
-      ColumnSpacing="20">
-        <lvc:CartesianChart 
-            Grid.Column="0" 
-            AnimationsSpeed="0" 
-            YAxes="{Binding YAxes}">
+        Title="F1Telemetry.Dashboard"
+        Background="#0D1117">
 
-            <lvc:CartesianChart.Series>
-                <lvc:XamlColumnSeries SeriesName="Throttle" Values="{Binding ThrottleInput}" Fill="{lvc:SolidColorPaint Color='#32a852'}"/>
-                <lvc:XamlColumnSeries SeriesName="Brake" Values="{Binding BrakeInput}" Fill="{lvc:SolidColorPaint Color='#F44336'}"/>
-            </lvc:CartesianChart.Series>
+    <Window.Styles>
+        <Style Selector="ProgressBar:vertical">
+            <Setter Property="MinWidth" Value="32" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
 
-            <lvc:CartesianChart.XAxes>
-                <lvc:XamlAxis
-                    TextSize="0"
-                />
-            </lvc:CartesianChart.XAxes>
+        <Style Selector="ProgressBar:vertical /template/ Border">
+            <Setter Property="MinWidth" Value="32" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+    </Window.Styles>
+    <Grid Margin="0" Background="">
+        <Grid 
+            RowDefinitions="*,*">
+            <Border
+                BorderThickness="1"
+                CornerRadius="10"
+                Margin="10,10,10,10"
+                Background="#0D1117"
+                Grid.Row="0">
+                <Grid
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="20">
 
-        </lvc:CartesianChart>
-        <lvc:CartesianChart
-            SyncContext="{Binding SessionTime}" 
-            YAxes="{Binding YAxes}" 
-            AnimationsSpeed="0"
-            Grid.Column="1">
-            <lvc:CartesianChart.Series>
-                <lvc:XamlLineSeries
-                    Values="{Binding ThrottleInputHistory}"
-                    Fill="{x:Null}"
-                    Stroke="{lvc:SolidColorPaint Color='#32a852'}"
-                    GeometryFill="{x:Null}"
-                    GeometryStroke="{x:Null}"
-                    />
-                <lvc:XamlLineSeries
-                    Values="{Binding BrakeInputHistory}"
-                    Fill="{x:Null}"
-                    Stroke="{lvc:SolidColorPaint Color='#F44336'}"
-                    GeometryFill="{x:Null}"
-                    GeometryStroke="{x:Null}"/>
-            </lvc:CartesianChart.Series>
-            <lvc:CartesianChart.XAxes>
-                <lvc:XamlDateTimeAxis
-                    Interval="0:0:1"
-                    AnimationsSpeed="0"
-                    TextSize="0"
-                    LabelsPaint="{x:Null}"
-                    SeparatorsPaint="{x:Null}"/>
-            </lvc:CartesianChart.XAxes>
-        </lvc:CartesianChart>
+                     <Border
+                        BoxShadow="0 4 10 0 #40000000"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="16"
+                        Grid.Column="0"
+                        MinHeight="200"
+                        Background="#161D27">
+                        <Grid RowDefinitions="*,Auto">
+                            <lvc:PieChart
+                                InitialRotation="-225"
+                                MaxAngle="270"
+                                MinValue="0"
+                                MaxValue="380"
+                                Grid.Row="0"
+                                AnimationsSpeed="0">
+
+                                <lvc:PieChart.Series>
+
+                                    <lvc:XamlGaugeSeries
+                                        GaugeValue="{Binding SpeedInKPH}"
+                                        Fill="{lvc:SolidColorPaint Color='#00d377'}"
+                                        ShowDataLabels="True"
+                                        DataLabelsSize="50"
+                                        DataLabelsPosition="ChartCenter"
+                                        InnerRadius="75"/>
+
+                                    <!-- The background series is used to style the gauge background. -->
+                                    <lvc:XamlGaugeBackgroundSeries
+                                        InnerRadius="75"
+                                        CornerRadius="10"
+                                        Fill="{lvc:SolidColorPaint Color='#5A64B5F6'}"/>
+
+                                </lvc:PieChart.Series>
+                            </lvc:PieChart>
+                            <TextBlock Grid.Row="1" HorizontalAlignment="Center" FontSize="24">KPH</TextBlock>
+                        </Grid>
+                    </Border>
+                    <Border
+                        BoxShadow="0 4 10 0 #40000000"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="16"
+                        Background="#161D27"
+                        Grid.Column="1">
+                        <Grid RowDefinitions="*,Auto">
+                            <lvc:PieChart
+                                InitialRotation="-225"
+                                MaxAngle="270"
+                                MinValue="0"
+                                MaxValue="15000"
+                                Grid.Row="0"
+                                AnimationsSpeed="0">
+
+                                <lvc:PieChart.Series>
+
+                                    <lvc:XamlGaugeSeries
+                                        GaugeValue="{Binding Rpm}"
+                                        Fill="{lvc:LinearGradientPaint Colors='#ff8904, #fb2c36'}"
+                                        ShowDataLabels="True"
+                                        DataLabelsSize="50"
+                                        DataLabelsPosition="ChartCenter"
+                                        InnerRadius="75"/>
+
+                                    <!-- The background series is used to style the gauge background. -->
+                                    <lvc:XamlGaugeBackgroundSeries
+                                        InnerRadius="75"
+                                        CornerRadius="10"
+                                        Fill="{lvc:SolidColorPaint Color='#5A64B5F6'}"/>
+
+                                </lvc:PieChart.Series>
+                            </lvc:PieChart>
+                            <TextBlock Grid.Row="1" HorizontalAlignment="Center" FontSize="24">RPM</TextBlock>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+            <Border
+                BoxShadow="0 4 10 0 #40000000"
+                BorderThickness="1"
+                CornerRadius="10"
+                Margin="10,10,10,10"
+                Padding="16"
+                Background="#161D27"
+                Grid.Row="1">
+            <Grid ColumnDefinitions="*,4*"
+              ColumnSpacing="20">
+                    <Grid ColumnDefinitions="*,*"
+                        ColumnSpacing="20"
+                        Grid.Column="0">
+                        <!-- Brake -->
+                        <Grid Grid.Column="0"
+                            RowDefinitions="Auto,*,Auto"
+                            VerticalAlignment="Stretch">
+
+                            <TextBlock Grid.Row="0"
+                                Text="BRAKE"
+                                FontSize="10"
+                                HorizontalAlignment="Center"/>
+
+                            <ProgressBar Grid.Row="1"
+                                Orientation="Vertical"
+                                Value="{Binding Brake}"
+                                Maximum="100"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Stretch"
+                                Margin="0,10,0,10"
+                                Foreground="#ff6467"/>
+                        </Grid>
+
+                        <!-- Throttle -->
+                        <Grid Grid.Column="1"
+                            RowDefinitions="Auto,*,Auto"
+                            VerticalAlignment="Stretch">
+                            <TextBlock Grid.Row="0"
+                                Text="THROTTLE"
+                                FontSize="10"
+                                HorizontalAlignment="Center"/>
+
+                            <ProgressBar Grid.Row="1"
+                                Orientation="Vertical"
+                                Value="{Binding Throttle}"
+                                Maximum="100"
+                                VerticalAlignment="Stretch"
+                                Width="25"
+                                Margin="0,10,0,10"
+                                Foreground="#00c950"
+                                Background=""/>
+                        </Grid>
+                    </Grid>
+                    <lvc:CartesianChart
+                        SyncContext="{Binding SessionTime}" 
+                        YAxes="{Binding YAxes}" 
+                        AnimationsSpeed="0"
+                        Grid.Column="1">
+                        <lvc:CartesianChart.Series>
+                            <lvc:XamlLineSeries
+                                Values="{Binding ThrottleInputHistory}"
+                                Fill="{x:Null}"
+                                Stroke="{lvc:SolidColorPaint Color='#00c950', StrokeWidth=4}"
+                                GeometryFill="{x:Null}"
+                                GeometryStroke="{x:Null}"
+                                />
+                            <lvc:XamlLineSeries
+                                Values="{Binding BrakeInputHistory}"
+                                Fill="{x:Null}"
+                                Stroke="{lvc:SolidColorPaint Color='#fb2c36', StrokeWidth=4}"
+                                GeometryFill="{x:Null}"
+                                GeometryStroke="{x:Null}"/>
+                        </lvc:CartesianChart.Series>
+                        <lvc:CartesianChart.XAxes>
+                            <lvc:XamlDateTimeAxis
+                                Interval="0:0:1"
+                                AnimationsSpeed="0"
+                                TextSize="0"
+                                LabelsPaint="{x:Null}"
+                                SeparatorsPaint="{x:Null}"/>
+                        </lvc:CartesianChart.XAxes>
+                    </lvc:CartesianChart>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
