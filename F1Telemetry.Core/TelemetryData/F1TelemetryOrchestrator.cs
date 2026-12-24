@@ -1,20 +1,13 @@
 ﻿using F1Telemetry.Core.Interfaces.TelemetryData;
-using F1Telemetry.Core.Interfaces.Udp;
 using F1Telemetry.Core.Models;
-using F1Telemetry.Core.Udp;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace F1Telemetry.Core.TelemetryData
 {
     /// <summary>
     /// Consumer of F1TelemetryDataStream and the orchestrator of all 22 car states
     /// </summary>
-    public class F1TelemetryOrchestrator
+    public class F1TelemetryOrchestrator : IF1TelemetryOrchestrator
     {
         public int PlayerCarIndex { get { return _playerCarIndex; } }
         public List<F1CarState> Cars { get { return _cars; } }
@@ -32,7 +25,7 @@ namespace F1Telemetry.Core.TelemetryData
             }
         }
 
-        public async void StartAsync(
+        public async Task StartAsync(
    [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
             await foreach (F1Packet packet in _dataStreamer.ReadTelemetryPacketsAsync(cancellationToken))

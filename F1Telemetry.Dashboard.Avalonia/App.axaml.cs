@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using F1Telemetry.Core.Interfaces.TelemetryDataManager;
+using F1Telemetry.Core.Interfaces.TelemetryData;
 using F1Telemetry.Core.Interfaces.Udp;
 using F1Telemetry.Core.Models;
 using F1Telemetry.Core.Models.Udp;
@@ -31,7 +31,13 @@ public partial class App : Application
         services.AddSingleton<IUdpParser<UdpPacket, F1Packet>, F125UdpParser>();
 
         //Telemetry
-        services.AddSingleton<IF1TelemetryDataStream<F1Packet>, F1TelemetryDataStream>();
+        services.AddTransient<IF1TelemetryDataStream<F1Packet>, F1TelemetryDataStream>();
+        services.AddSingleton<IF1TelemetryOrchestrator>(sp => 
+            new F1TelemetryOrchestrator(
+                sp.GetRequiredService<IF1TelemetryDataStream<F1Packet>>(), 
+                carCount:22
+              )
+            );
 
         // UI
         services.AddTransient<MainWindowViewModel>();
