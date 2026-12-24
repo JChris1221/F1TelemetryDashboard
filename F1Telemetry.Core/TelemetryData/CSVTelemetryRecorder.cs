@@ -1,4 +1,4 @@
-﻿using F1Telemetry.Core.Interfaces.TelemetryDataManager;
+﻿using F1Telemetry.Core.Interfaces.TelemetryData;
 using F1Telemetry.Core.Models;
 
 namespace F1Telemetry.Core.TelemetryData 

@@ -1,7 +1,7 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using F1Telemetry.Core.Interfaces.TelemetryDataManager;
+using F1Telemetry.Core.Interfaces.TelemetryData;
 using F1Telemetry.Core.Models;
 using LiveChartsCore.SkiaSharpView;
 using System;
@@ -64,7 +64,7 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
         {
             _cts = new CancellationTokenSource();
 
-            _telemetryTask = ReadTelemetryAsync(_cts.Token);
+            _telemetryTask = UdpateUIAsync(_cts.Token);
         }
 
         public async Task StopAsync()
@@ -85,7 +85,7 @@ namespace F1Telemetry.Dashboard.Avalonia.ViewModels
         //revise this function to only update the UI based on a car state class.
         //An orchestrator class will handle updating the car state.
         //The only job of this function should be to only reflect those car state changes in the UI.
-        private async Task ReadTelemetryAsync(CancellationToken ct)
+        private async Task UdpateUIAsync(CancellationToken ct)
         {
             await foreach (var packet in
                 _telemetryService.ReadTelemetryPacketsAsync(ct))

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace F1Telemetry.Core.Interfaces.TelemetryDataManager
+namespace F1Telemetry.Core.Interfaces.TelemetryData
 {
     public interface IF1TelemetryDataStream<T>
     {

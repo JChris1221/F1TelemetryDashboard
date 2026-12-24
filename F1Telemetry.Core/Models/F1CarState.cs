@@ -13,6 +13,9 @@ namespace F1Telemetry.Core.Models
        
         public F1CarTelemetryState TelemetryState { get { return _telemetryState; } }
         public F1CarLapState LapState { get { return _lapState; } }
+        public int Id { get { return _id; } }
+        public int Index { get { return _index; } }
+        public string Name { get { return _name; } }
 
         private int _id;
         private string _name;
@@ -44,6 +47,10 @@ namespace F1Telemetry.Core.Models
 
         private void UpdateCar(CarTelemetryPacket packet)
         {
+            _telemetryState.Brake = packet.Cars[_index].Brake;
+            _telemetryState.Throttle = packet.Cars[_index].Throttle;
+            _telemetryState.Speed = packet.Cars[_index].Speed;
+            _telemetryState.EngineRPM = packet.Cars[_index].EngineRPM;
             return;
         }
 
