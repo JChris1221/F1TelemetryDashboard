@@ -42,5 +42,82 @@ namespace F1Telemetry.Core.Models
         public byte PitStopShouldServePen { get; set; }
         public float SpeedTrapFastestSpeed { get; set; }
         public byte SpeedTrapFastestLap { get; set; }
+
+        public F1CarLapStateRecord ToRecord()
+        {
+            return new F1CarLapStateRecord(
+                LapUid,
+                IsLapComplete,
+                LastLapTimeInMs,
+                CurrentLapTimeInMs,
+                Sector1TimeMsPart,
+                Sector1TimeMinutesPart,
+                Sector2TimeMsPart,
+                Sector2TimeMinutesPart,
+                DeltaToCarInFrontMsPart,
+                DeltaToCarInFrontMinutesPart,
+                DeltaToRaceLeaderMsPart,
+                DeltaToRaceLeaderMinutesPart,
+                LapDistance,
+                TotalDistance,
+                SafetyCarDelta,
+                CarPosition,
+                PitStatus,
+                NumPitStops,
+                Sector,
+                CurrentLapInvalid,
+                Penalties,
+                TotalWarnings,
+                CornerCuttingWarnings,
+                NumUnservedDriveThroughPens,
+                NumUnservedStopGoPens,
+                GridPosition,
+                DriverStatus,
+                ResultStatus,
+                PitLaneTimerActive,
+                PitLaneTimeInLaneInMs,
+                PitStopTimerInMs,
+                PitStopShouldServePen,
+                SpeedTrapFastestSpeed,
+                SpeedTrapFastestLap
+            );
+        }
     }
+
+    public sealed record F1CarLapStateRecord(
+        ulong LapUid,
+        bool IsLapComplete,
+        uint LastLapTimeInMs,
+        uint CurrentLapTimeInMs,
+        ushort Sector1TimeMsPart,
+        byte Sector1TimeMinutesPart,
+        ushort Sector2TimeMsPart,
+        byte Sector2TimeMinutesPart,
+        ushort DeltaToCarInFrontMsPart,
+        byte DeltaToCarInFrontMinutesPart,
+        ushort DeltaToRaceLeaderMsPart,
+        byte DeltaToRaceLeaderMinutesPart,
+        float LapDistance,
+        float TotalDistance,
+        float SafetyCarDelta,
+        byte CarPosition,
+        byte PitStatus,
+        byte NumPitStops,
+        byte Sector,
+        byte CurrentLapInvalid,
+        byte Penalties,
+        byte TotalWarnings,
+        byte CornerCuttingWarnings,
+        byte NumUnservedDriveThroughPens,
+        byte NumUnservedStopGoPens,
+        byte GridPosition,
+        byte DriverStatus,
+        byte ResultStatus,
+        byte PitLaneTimerActive,
+        ushort PitLaneTimeInLaneInMs,
+        ushort PitStopTimerInMs,
+        byte PitStopShouldServePen,
+        float SpeedTrapFastestSpeed,
+        byte SpeedTrapFastestLap
+    );
 }

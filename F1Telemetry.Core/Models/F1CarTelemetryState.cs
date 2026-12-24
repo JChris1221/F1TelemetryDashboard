@@ -25,6 +25,15 @@ namespace F1Telemetry.Core.Models
         public float[] TyresPressure { get; set; }
         public byte[] SurfaceType { get; set; }
 
+        public F1CarTelemetryState()
+        {
+            BrakesTemperature = new ushort[4];
+            TyresSurfaceTemperature = new byte[4];
+            TyresInnerTemperature = new byte[4];
+            TyresPressure = new float[4];
+            SurfaceType = new byte[4];
+        }
+
         public F1CarTelemetryStateRecord ToRecord()
         {
             return new F1CarTelemetryStateRecord(
